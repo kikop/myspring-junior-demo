@@ -54,7 +54,7 @@
             </exclusions>
         </dependency>
 
-<!--        3.spring-expression-->
+        <!--        3.spring-expression-->
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-expression</artifactId>
@@ -68,8 +68,7 @@
         </dependency>
 
 
-
-<!--        4.aspose-words-->
+        <!--        4.aspose-words-->
         <!--        JDK 17 用 jdk17；JDK 8 用 jdk8；JDK 11 用 jdk11。-->
         <!--        则阿里云会把 com.aspose:aspose-words 拦截掉，报：-->
         <dependency>
@@ -79,6 +78,11 @@
             <classifier>jdk17</classifier>
         </dependency>
 
+        <!--        <dependency>-->
+        <!--            <groupId>com.aspose</groupId>-->
+        <!--            <artifactId>aspose-words</artifactId>-->
+        <!--            <version>15.11.0</version>-->
+        <!--        </dependency>-->
 
         <!-- slf4j + logback 桥接 -->
         <!--        poi-tl使用slf4j作为日志门面 -->
@@ -106,14 +110,14 @@
             <artifactId>spring-boot-starter-log4j2</artifactId>
         </dependency>
 
-<!--        log4j-slf4j-impl-->
+        <!--        log4j-slf4j-impl-->
         <!--        <dependency>-->
         <!--            <groupId>org.apache.logging.log4j</groupId>-->
         <!--            <artifactId>log4j-slf4j-impl</artifactId>-->
         <!--            <version>2.23.1</version>-->
         <!--        </dependency>-->
 
-                <!-- log4j2 核心 -->
+        <!-- log4j2 核心 -->
         <!--        <dependency>-->
         <!--            <groupId>org.apache.logging.log4j</groupId>-->
         <!--            <artifactId>log4j-core</artifactId>-->

@@ -39,18 +39,15 @@ public class MyLoopRowTableRenderPolicyDemo {
     }
 
     /**
-     * 测试OK
+     * 测试不同行 OK
      *
      * @throws IOException
      */
     public static void testRender() throws IOException {
 
         // 1.输出定义
-        String srcClassPath_same = "mytemplate/mypoitl13_looprowtable.docx";
-
         String srcClassPath_notsame = "template/mypoitl13_looprowtable_notsameRow.docx";
         String destPath_notsame = "./myresult/dest_mypoitl13_looprowtable_notsameRow.docx";
-        boolean isSameLne = false;
 
         // 2. 组装模板数据（key 对应模板中的 [[myUserInfoList.xxx]]）
         MyUserInfoWrap itemWrap = new MyUserInfoWrap();
@@ -58,12 +55,11 @@ public class MyLoopRowTableRenderPolicyDemo {
         itemWrap.setMyUserInfoList(itemsList);
 
         // 3. 渲染模板（模板路径自己修改）
-        ClassPathResource tpl = new ClassPathResource(isSameLne ? srcClassPath_same : srcClassPath_notsame);
+        ClassPathResource tpl = new ClassPathResource(srcClassPath_notsame);
 
         // 默认前缀:[,后缀:]
         // onSameLine,true:使用当前行的占位符.默认:false
-        // LoopRowTableRenderPolicy hackLoopSameLineTableRenderPolicy = new LoopRowTableRenderPolicy(true);
-        LoopRowTableRenderPolicy hackLoopSameLineTableRenderPolicy = new LoopRowTableRenderPolicy(isSameLne);
+        LoopRowTableRenderPolicy hackLoopSameLineTableRenderPolicy = new LoopRowTableRenderPolicy(false);
         Configure config = Configure.builder()
                 // 实体类要有字段,itemWrap.items
                 .bind("myUserInfoList", hackLoopSameLineTableRenderPolicy).build();

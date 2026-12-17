@@ -16,21 +16,23 @@ public class MyFirstApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        MyLoopRowTableRenderPolicyDemo.testRender();
-
-        // docx模板（同一行）
-        MyLoopRowTableDefaultRenderPolicyDemo.testRender_same(true);
-
 
         // MyQuickDemo.testRender();
-        //MyQuickDataModelDemo.testRender();
+        // MyQuickDataModelDemo.testRender();
         // MyTextRenderDataDemo.testRender();
-        //MyPictureRenderDataDemo.testRender();
+        // MyPictureRenderDataDemo.testRender();
         // MyTableRenderDataDemo.testRender();
         // MySpringExpLangDemo.testRender();
         // MyDocxAttachDemo.testRender();
         // MyMarkdownForDocxDemo.testRender();
-//        MyNoTemplateRenderDataDemo.testRender();
+        // MyNoTemplateRenderDataDemo.testRender();
+        // MyMergeDocxDemo.testRender();
+        // docx模板（官方默认:不同行）
+        //MyLoopRowTableRenderPolicyDemo.testRender();
 
+        // docx模板（同一行）
+        //MyLoopRowTableDefaultRenderPolicyDemo.testRender1();
+        //MySimplleLoopRowTableRenderPolicyDemo.testRender();
+        MyDataIntegrationDemo.testRender();
     }
 }
