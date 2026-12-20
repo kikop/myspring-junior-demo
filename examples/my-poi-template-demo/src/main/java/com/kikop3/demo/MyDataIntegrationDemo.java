@@ -7,11 +7,14 @@ import com.deepoove.poi.data.Pictures;
 import com.deepoove.poi.data.TextRenderData;
 import com.deepoove.poi.data.style.Style;
 import com.deepoove.poi.plugin.table.LoopRowTableRenderPolicy;
-import com.kikop3.demo.model.MyUserInfo;
 import com.kikop3.demo.model.PhoneData;
 import com.kikop3.demo.model.PictureData;
+import com.kikop3.utils.TableMergeUtil;
+import org.apache.poi.xwpf.usermodel.XWPFDocument;
+import org.apache.poi.xwpf.usermodel.XWPFTable;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -41,7 +44,7 @@ public class MyDataIntegrationDemo {
             myphoneDataList.add(currentPhoneData);
         }
         // 26行
-        PhoneData currentAudit = new PhoneData("审批人", "张大雷");
+        PhoneData currentAudit = new PhoneData("审批人", "");
         myphoneDataList.add(currentAudit);
         return myphoneDataList;
     }
@@ -153,6 +156,11 @@ public class MyDataIntegrationDemo {
             put("myapplyGuide", Includes.ofLocal("mytemplate/mydata_guide.docx").create());
         }};
 
+        // ============ ★ 方案2核心：渲染前先定位电话表索引 ============
+        int phoneTableIdx = locatePhoneTableIndex(new File(src_template_same));
+        // ==========================================================
+
+
         // 标签与数据在同一行(如果没有怎么办???)
         LoopRowTableRenderPolicy hackLoopSameLineTableRenderPolicy = new LoopRowTableRenderPolicy(true);
         // 设置号码列表标签名,一定要设置一致
@@ -161,6 +169,55 @@ public class MyDataIntegrationDemo {
         // compile 编译模板、render 渲染数据、write 输出到流
         XWPFTemplate template = XWPFTemplate.compile(src_template_same, config).render(data);
 
+
+        // ★ 渲染后：按索引直接取电话表，每26行倍数行合并
+        XWPFDocument doc = template.getXWPFDocument();
+        if (phoneTableIdx >= 0) {
+            List<XWPFTable> tables = doc.getTables();
+            if (phoneTableIdx < tables.size()) {
+                XWPFTable phoneTable = tables.get(phoneTableIdx);
+                // 无表头! 合并末行(审批人行), 前2列合并, 保留"审批人"文字
+                //TableMergeUtil.mergeLastRow(phoneTable, 0, 1, null);
+                // 多页时用:
+                TableMergeUtil.mergeEveryPageAuditRow(phoneTable, 0, 1, null);
+            }
+        }
+
         template.writeAndClose(new FileOutputStream(destPath));
+    }
+
+
+    /**
+     * ★ 渲染前：用独立 XWPFDocument 扫模板表格，找含循环标签的电话表索引。
+     * 渲染后 [name] 会被数据替换，所以必须在渲染“前”按占位符识别。
+     *
+     * @return 电话表在 doc.getTables() 中的索引；找不到返回 -1
+     */
+    private static int locatePhoneTableIndex(File templateFile) {
+        FileInputStream fis = null;
+        try {
+            fis = new FileInputStream(templateFile);
+            XWPFDocument tplDoc = new XWPFDocument(fis);
+            List<XWPFTable> tables = tplDoc.getTables();
+            for (int i = 0; i < tables.size(); i++) {
+                // {{myphoneDataList}}[name]	[address]
+                String allText = tables.get(i).getText(); // 整表纯文本
+                // 渲染前模板里还保留着 {{myphoneDataList}} / [name] / [address]
+                if (allText.contains("myphoneDataList") || allText.contains("[name]") || allText.contains("myphoneDataList") && allText.contains("address")) {
+                    return i;
+                }
+            }
+        } catch (Exception e) {
+            // 定位失败不阻断主流程，返回 -1 让渲染后跳过合并
+            System.err.println("定位电话表索引失败: " + e.getMessage());
+        } finally {
+            if (fis != null) {
+                try {
+                    fis.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
+        return -1;
     }
 }
