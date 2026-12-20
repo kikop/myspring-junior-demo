@@ -69,6 +69,42 @@ public class MyDataIntegrationDemo {
         return mypictureDataList;
     }
 
+
+    /**
+     * ★ 渲染前：用独立 XWPFDocument 扫模板表格，找含循环标签的电话表索引。
+     * 渲染后 [name] 会被数据替换，所以必须在渲染“前”按占位符识别。
+     *
+     * @return 电话表在 doc.getTables() 中的索引；找不到返回 -1
+     */
+    private static int locatePhoneTableIndex(File templateFile) {
+        FileInputStream fis = null;
+        try {
+            fis = new FileInputStream(templateFile);
+            XWPFDocument tplDoc = new XWPFDocument(fis);
+            List<XWPFTable> tables = tplDoc.getTables();
+            for (int i = 0; i < tables.size(); i++) {
+                // {{myphoneDataList}}[name]	[address]
+                String allText = tables.get(i).getText(); // 整表纯文本
+                // 渲染前模板里还保留着 {{myphoneDataList}} / [name] / [address]
+                if (allText.contains("myphoneDataList") || allText.contains("[name]") || allText.contains("myphoneDataList") && allText.contains("address")) {
+                    return i;
+                }
+            }
+        } catch (Exception e) {
+            // 定位失败不阻断主流程，返回 -1 让渲染后跳过合并
+            System.err.println("定位电话表索引失败: " + e.getMessage());
+        } finally {
+            if (fis != null) {
+                try {
+                    fis.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
+        return -1;
+    }
+
+
     /**
      * 实心黑方块
      * TextRenderData带Style更保险,不受模版字体干扰
@@ -184,40 +220,5 @@ public class MyDataIntegrationDemo {
         }
 
         template.writeAndClose(new FileOutputStream(destPath));
-    }
-
-
-    /**
-     * ★ 渲染前：用独立 XWPFDocument 扫模板表格，找含循环标签的电话表索引。
-     * 渲染后 [name] 会被数据替换，所以必须在渲染“前”按占位符识别。
-     *
-     * @return 电话表在 doc.getTables() 中的索引；找不到返回 -1
-     */
-    private static int locatePhoneTableIndex(File templateFile) {
-        FileInputStream fis = null;
-        try {
-            fis = new FileInputStream(templateFile);
-            XWPFDocument tplDoc = new XWPFDocument(fis);
-            List<XWPFTable> tables = tplDoc.getTables();
-            for (int i = 0; i < tables.size(); i++) {
-                // {{myphoneDataList}}[name]	[address]
-                String allText = tables.get(i).getText(); // 整表纯文本
-                // 渲染前模板里还保留着 {{myphoneDataList}} / [name] / [address]
-                if (allText.contains("myphoneDataList") || allText.contains("[name]") || allText.contains("myphoneDataList") && allText.contains("address")) {
-                    return i;
-                }
-            }
-        } catch (Exception e) {
-            // 定位失败不阻断主流程，返回 -1 让渲染后跳过合并
-            System.err.println("定位电话表索引失败: " + e.getMessage());
-        } finally {
-            if (fis != null) {
-                try {
-                    fis.close();
-                } catch (IOException ignored) {
-                }
-            }
-        }
-        return -1;
     }
 }
