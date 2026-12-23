@@ -1,8 +1,7 @@
 package com.kikop3;
 
 
-import com.deepoove.poi.plugin.table.LoopRowTableRenderPolicy;
-import com.kikop3.demo.*;
+import com.kikop3.demo.MyCustomDataIntegrationDemo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -33,7 +32,9 @@ public class MyFirstApplication implements CommandLineRunner {
 
         // docx模板（同一行）
         //MyLoopRowTableDefaultRenderPolicyDemo.testRender1();
+        // 业务功能测试1
         //MySimplleLoopRowTableRenderPolicyDemo.testRender();
+        // 业务功能测试2
         MyCustomDataIntegrationDemo.testRender();
 
 

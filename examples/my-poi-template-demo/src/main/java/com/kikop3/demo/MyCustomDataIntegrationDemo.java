@@ -84,10 +84,10 @@ public class MyCustomDataIntegrationDemo {
         // 1.输出定义
         //  默认当前工作目录相对路径
         //  或者绝对路径 D:/xxx/template/mydata_integrationpolicy.docx
-        String src_template_same = "mytemplate/mydata_integrationpolicy.docx";
+        String src_template_same = "mytemplate/mydata_integrationpolicy_col2.docx";
         String src_guide_same = "mytemplate/mydata_guide.docx";
         //  默认当前子项目工作目录相对路径
-        String destPath = "myresult/dest_mydata_integrationpolicy.docx";
+        String destPath = "myresult/dest_mydata_integrationpolicy_col2.docx";
 
         File file = new File(src_template_same);
         if (!file.exists()) {
