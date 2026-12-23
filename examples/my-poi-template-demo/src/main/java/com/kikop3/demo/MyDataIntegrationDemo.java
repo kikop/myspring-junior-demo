@@ -40,11 +40,11 @@ public class MyDataIntegrationDemo {
         List<PhoneData> myphoneDataList = new ArrayList<>();
         // 25行
         for (int i = 0; i < 25; i++) {
-            PhoneData currentPhoneData = new PhoneData(String.format("张三%d", i + 1), "北京市朝阳区");
+            PhoneData currentPhoneData = new PhoneData(String.format("张三%d", i + 1), "北京市朝阳区",false);
             myphoneDataList.add(currentPhoneData);
         }
         // 26行
-        PhoneData currentAudit = new PhoneData("审批人", "");
+        PhoneData currentAudit = new PhoneData("审批人", "",true);
         myphoneDataList.add(currentAudit);
         return myphoneDataList;
     }
